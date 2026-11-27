@@ -483,6 +483,22 @@ def website_guide_page():
                        f"{URL}/images/guide/b2/home.jpg", (ROOT / "tools/guide_website_body.html").read_text())
 
 
+def mews_guide_page():
+    """/guides/london-mews-challenge/: guide C1 (27 Nov 2026), 19 stops from the night drive. Body in tools/guide_mews_body.html."""
+    return write_guide("/guides/london-mews-challenge/", "The London mews challenge",
+                       "Nineteen London mews and red-brick streets to photograph your car, in three legs with Google Maps "
+                       "links, and what I learned driving it at night.",
+                       f"{URL}/images/guide/c1/og.jpg", (ROOT / "tools/guide_mews_body.html").read_text())
+
+
+def mews_checklist_page():
+    """/guides/london-mews-challenge/checklist/: printable two-page checklist for the mews challenge. Body in tools/guide_mews_checklist_body.html."""
+    return write_guide("/guides/london-mews-challenge/checklist/", "London mews challenge: printable checklist",
+                       "A printable checklist for the London mews challenge: 19 stops with timings, rules, scoring and "
+                       "general night camera settings.",
+                       f"{URL}/images/guide/c1/og.jpg", (ROOT / "tools/guide_mews_checklist_body.html").read_text())
+
+
 def studio_kit_page():
     """/studio-kit/: the Studio Kit sales page in the kit's own branding (Fraunces, Inter, ink and gradient). Template tools/studio_kit.html."""
     ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Studio Kit",
@@ -572,6 +588,9 @@ GUIDES = [
     {"date": "2026-10-24T18:34", "path": "/guides/portfolio-website-free/", "title": "A photography portfolio website for £0 a month",
      "img": ("/images/guide/b2/home.jpg", 1200, 750, "The home page of davidslv.photography."), "shot": True,
      "desc": "GitHub Pages on your own domain: the costs, the steps, fast photos that stay yours, and the catch."},
+    {"date": "2026-11-27", "path": "/guides/london-mews-challenge/", "title": "The London mews challenge", "checked": "November 2026",
+     "img": ("/images/guide/c1/DSC_0632.jpg", 1200, 798, "A dark blue Mercedes estate outside Jak's on Walton Street at night."),
+     "desc": "Nineteen London mews and red-brick streets to photograph your car, in three legs with Google Maps links. What I learned driving it at night."},
 ]
 GUIDES_PER_PAGE = 10
 
@@ -580,7 +599,7 @@ def guide_card(g):
     src_, w, h, alt = g["img"]
     return f"""<a class="gcard{' gshot' if g.get('shot') else ''}" href="{g['path']}">
 <img src="{src_}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">
-<span class="gtext"><span class="lbl">Free guide · last checked October 2026</span>
+<span class="gtext"><span class="lbl">Free guide · last checked {g.get('checked', 'October 2026')}</span>
 <span class="gtitle">{g['title']}</span>
 <span class="gdesc">{g['desc']}</span>
 <span class="gmore">Read the guide</span></span></a>"""
@@ -669,6 +688,8 @@ def extras(meta):
     urls.append(flat_guide_page())
     urls.append(email_guide_page())
     urls.append(website_guide_page())
+    urls.append(mews_guide_page())
+    urls.append(mews_checklist_page())
     urls.append(studio_kit_page())
     urls.append(field_guide_page())
     urls.extend(guides_index_page())

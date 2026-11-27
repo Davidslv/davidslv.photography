@@ -73,7 +73,7 @@
    "primaryImageOfPage": {
     "@id": "https://davidslv.photography/sunday/#photo-s3706"
    },
-   "dateModified": "2026-11-04T12:22:15+00:00",
+   "dateModified": "2026-11-27T12:25:50+00:00",
    "mainEntity": {
     "@type": "ImageGallery",
     "name": "Sunday car meets, November 2024 to October 2026",
@@ -1002,6 +1002,92 @@ header.site nav.main { flex-wrap: wrap; column-gap: 20px; row-gap: 0; }
 body:has(#ways) footer { box-sizing: border-box; max-width: calc(1240px + 2 * clamp(16px, 4vw, 48px)); padding-inline: calc(2 * clamp(16px, 4vw, 48px)); border-top: 0; }
 body:has(#ways) footer::before { content: ""; flex-basis: 100%; height: 1px; background: var(--hair); margin-bottom: 10px; }
 .terms-page a { color: var(--ink); text-underline-offset: 3px; }
+
+/* London mews challenge guide: route map in paper tones; leg colours blue, rust, plum. */
+.mews { --land: #e4e0d6; --park: #d2dbc0; --water: #b8cfdc; --road: #f8f6f1; --casing: #f8f6f1; --l1: #2f5d8a; --l2: #9c4a26; --l3: #6b4a7e; }
+.mews .mapfig { margin: 8px 0 22px; }
+.mews .mewsmap { display: block; width: 100%; height: auto; border: 1px solid rgba(0,0,0,.15); border-radius: 6px; }
+.mews .mapfig figcaption { flex-wrap: wrap; gap: 6px 18px; font-size: .88em; color: #6b665c; }
+.mews .k::before { content: ""; display: inline-block; width: 18px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.mews .k1::before { background: var(--l1); } .mews .k2::before { background: var(--l2); } .mews .k3::before { background: var(--l3); }
+.mews .area { font: italic 13px var(--display); fill: #6b665c; text-anchor: middle; }
+.mews .credit { font: 10px var(--label); fill: #6b665c; }
+.mews .leg .casing { stroke: var(--casing); stroke-width: 7; }
+.mews .leg .line { stroke-width: 3.6; }
+.mews .leg1 .line { stroke: var(--l1); } .mews .leg2 .line { stroke: var(--l2); } .mews .leg3 .line { stroke: var(--l3); }
+.mews .pin { cursor: pointer; }
+.mews .pin circle { stroke: var(--casing); stroke-width: 2.5; }
+.mews .pin1 circle { fill: var(--l1); } .mews .pin2 circle { fill: var(--l2); } .mews .pin3 circle { fill: var(--l3); }
+.mews .pin text { font: 700 13px var(--label); fill: #fff; text-anchor: middle; pointer-events: none; }
+.mews .pin:focus-visible circle, .mews .pin:hover circle { stroke: var(--ink); }
+.mews h3.leg1, .mews h3.leg2, .mews h3.leg3 { border-left: 4px solid; padding-left: 10px; margin-top: 32px; }
+.mews h3.leg1 { border-color: var(--l1); } .mews h3.leg2 { border-color: var(--l2); } .mews h3.leg3 { border-color: var(--l3); }
+.mews .legsub { color: #6b665c; margin-bottom: 4px; }
+.mews .stops li { padding: 4px 6px; border-radius: 4px; }
+.mews .stops li.on { background: rgba(156,74,38,.1); }
+.mews .stops .kind { font: 500 10px var(--label); letter-spacing: .12em; text-transform: uppercase; color: #6b665c; border: 1px solid rgba(0,0,0,.2); border-radius: 3px; padding: 0 5px; margin-left: 4px; }
+.mews .legcta { margin: 10px 0 14px; }
+.mews .legcta .btn { display: block; width: 100%; margin: 0; text-align: center; background: var(--ink); color: var(--paper); padding: 14px 20px; border-radius: 4px; }
+.mews .legcta .btn:hover, .mews .legcta .btn:focus-visible { background: #3a352e; outline: 2px solid var(--ink); outline-offset: 2px; }
+.mews .stops { padding-left: 30px; }
+@media print {
+  .mews h3, .mews .legsub { break-after: avoid; }
+  .mews .stops li, .mews .mapfig, .mews .legcta { break-inside: avoid; }
+  .mews .fig img { width: auto; max-width: 100%; max-height: 100mm; margin: 0 auto; }
+  .mews .fig figcaption { justify-content: center; }
+  .mews .legcta .btn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Mews challenge checklist: prints to two A4 pages (rules, scoring, settings; then the stop table). */
+.checklist .startrow, .checklist .totals { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 14px 0; font-variant-numeric: tabular-nums; }
+.checklist .cols { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 0 32px; }
+.checklist .cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; }
+@media (max-width: 640px) { .checklist .cols { grid-template-columns: minmax(0,1fr); } }
+.checklist h2 { margin-top: 28px; }
+.checklist h3 { margin: 14px 0 4px; }
+.checklist .small { font-size: .88em; color: #6b665c; }
+.checklist .score { width: 100%; border-collapse: collapse; font-size: .95em; }
+.checklist .score td { padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.checklist .score td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+.checklist .score .tot td { font-weight: 600; border-bottom: 0; border-top: 1px solid rgba(0,0,0,.35); }
+.checklist .tblwrap { overflow-x: auto; }
+.checklist .stops-tbl { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .9em; }
+.checklist .stops-tbl th, .checklist .stops-tbl td { text-align: left; vertical-align: top; padding: 7px 8px 7px 0; border-bottom: 1px solid rgba(0,0,0,.12); color: #3b3832; }
+.checklist .stops-tbl thead th { font-size: .78em; text-transform: uppercase; letter-spacing: .08em; color: #6b665c; }
+.checklist .stops-tbl .legrow th { padding-top: 14px; font: 600 .9em var(--label); color: var(--ink); border-bottom: 1px solid rgba(0,0,0,.35); }
+.checklist .stops-tbl .n { width: 2em; font-variant-numeric: tabular-nums; }
+.checklist .stops-tbl .tm { width: 4em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.checklist .stops-tbl .act { width: 5.5em; border-bottom: 1px solid rgba(0,0,0,.35); }
+.checklist .stops-tbl .tick { width: 1.6em; }
+.checklist .stops-tbl .tick span { display: inline-block; width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 2px; vertical-align: -2px; }
+.checklist .stops-tbl .bonus td { font-style: italic; }
+.checklist .printbtn { background: var(--ink); color: var(--paper); border: 0; cursor: pointer; border-radius: 4px; font: 600 14px var(--label); padding: 12px 20px; }
+.checklist .printbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.checklist .foot { margin-top: 14px; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  .checklist .screen-only { display: none !important; }
+  .checklist { font-size: 9.5pt; }
+  .checklist h1 { font-size: 22pt; margin: 0 0 6pt; }
+  .checklist h2 { font-size: 13pt; margin: 10pt 0 4pt; }
+  .checklist h3 { font-size: 10pt; margin: 6pt 0 2pt; }
+  .checklist .lead { font-size: 10pt; }
+  .checklist ul { margin-bottom: 4pt; }
+  .checklist li { margin-bottom: 3pt; }
+  .checklist p { margin-bottom: 5pt; }
+  .checklist .cols { grid-template-columns: 1.2fr 1fr; }
+  .checklist .cols3 { grid-template-columns: repeat(3, 1fr); }
+  .checklist .sheet { break-before: page; }
+  .checklist .stops-tbl { min-width: 0; font-size: 8.8pt; }
+  .checklist .stops-tbl th, .checklist .stops-tbl td { padding: 4.5pt 6pt 4.5pt 0; }
+  .checklist .stops-tbl tr { break-inside: avoid; }
+}
+@media print {
+  .checklist p, .checklist li, .checklist td { font-size: 9pt !important; line-height: 1.4; }
+  .checklist .lead { font-size: 10pt !important; }
+  .checklist .small { font-size: 8pt !important; }
+  .checklist .stops-tbl td, .checklist .stops-tbl th { font-size: 8.6pt !important; }
+}
 </style>
 </head>
 <body>
