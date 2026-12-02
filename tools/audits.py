@@ -64,27 +64,6 @@ AUDITS = [
                "Before/after pairs of one correction or coating job.",
                "Photos ready for Instagram, Google and your website."],
     ),
-    dict(
-        slug="sv-wraps", name="SV Wraps", greeting="Hi Chris,",
-        intro="My name is David, and I'm an automotive photographer a few minutes away in North Cheam. I've been looking through your work and reading your reviews, and it's clear how much you care about people's cars. I've put together a few small ideas that I hope might be useful. Please take them as suggestions only.",
-        quotes=[("They are professional and care about people's cars.", "Michael Collinson, Google"),
-                ("Wrapped my car Satin Black with dechromes. Chris and his team offered an excellent service.", "Hasham, Google"),
-                ("Chris is the top man!", "Asuna Yuuki, Google")],
-        good=["Your portfolio is full of standout cars: the C63S in Sunflower Yellow, the Aventador, the 488.",
-              "The green CLK in front of the glass building is a brilliant photo. The setting makes the colour.",
-              "Customers mention you by name and say you care. That trust is hard to build."],
-        fixes=[
-            ("sv-instagram.jpg", (784, 547, 1073, 784), "A calm background for the finished wrap",
-             "The satin finish on this X6 M looks great, though the air-con units and shutter pull the eye a little. A short drive to a clean wall or open space, like the one behind your green CLK, could let the wrap stand on its own."),
-            ("sv-instagram.jpg", (204, 547, 493, 784), "Follow the reveal",
-             "The red cover is a lovely tease. You might try posting the same angle uncovered straight after, or as the second slide, so people get the before and after in one place."),
-            ("sv-google.png", (7, 40, 295, 178), "Your first photo on Google",
-             "Your Google profile opens on a car indoors under strip lights. One of your best finished wraps, outside and in full colour, could make a stronger first impression for someone choosing who to call."),
-        ],
-        offer=["One colour change from covered to revealed, with the finished car somewhere that suits the colour.",
-               "Stills that sit alongside your existing video work.",
-               "Before/after pairs for Instagram and Google."],
-    ),
 ]
 
 
