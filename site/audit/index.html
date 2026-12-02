@@ -504,6 +504,8 @@ body:has(#ways) footer::before { content: ""; flex-basis: 100%; height: 1px; bac
 .audit-form button{justify-self:start;font:inherit;font-size:16px;padding:12px 22px;background:var(--ink);color:var(--paper);border:0;cursor:pointer}
 .audit-form button:focus-visible,.audit-form input:focus-visible,.audit-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .audit-note{font-size:15px;color:var(--soft)}
+.audit-status{margin:0;font-size:15px;color:var(--accent)}
+.audit-thanks{font-family:var(--display);font-size:22px;color:var(--ink);margin:0}
 @media (max-width:640px){.audit-steps{grid-template-columns:1fr}}
 </style>
 </head>
@@ -526,12 +528,13 @@ body:has(#ways) footer::before { content: ""; flex-basis: 100%; height: 1px; bac
 <h2>Ask for yours</h2>
 <form class="audit-form" id="audit-form">
   <label for="a-business">Your business name<input id="a-business" name="business" required autocomplete="organization"></label>
-  <label for="a-where">Where I can see your work<input id="a-where" name="where" required placeholder="Your Instagram handle or website"></label>
-  <label for="a-more">What would you like more of?<textarea id="a-more" name="more" placeholder="For example: more bookings for ceramic coating, or people finding us on Google"></textarea></label>
-  <label for="a-name">Your name<input id="a-name" name="name" required autocomplete="name"></label>
+  <label for="a-where">Where I can see your work<input id="a-where" name="where_to_see" required placeholder="Your Instagram handle or website"></label>
+  <label for="a-more">What would you like more of?<textarea id="a-more" name="wants" placeholder="For example: more bookings for ceramic coating, or people finding us on Google"></textarea></label>
+  <label for="a-name">Your name<input id="a-name" name="contact_name" required autocomplete="name"></label>
   <label for="a-contact">Best way to reach you<input id="a-contact" name="contact" required placeholder="Email or phone"><small>I'll only use this to send your audit.</small></label>
+  <div aria-hidden="true" style="position:absolute;left:-9999px"><label for="a-url">Leave this empty<input id="a-url" name="company_url" tabindex="-1" autocomplete="off"></label></div>
   <button type="submit">Send my request</button>
-  <small>This opens your email app with everything filled in, ready to send to hello@davidslv.photography.</small>
+  <p class="audit-status" id="audit-status" role="status" aria-live="polite"></p>
 </form>
 <p class="audit-note">Prefer a message? Send me a DM on Instagram at <a href="https://www.instagram.com/davidslv.photography/">@davidslv.photography</a> and just write AUDIT.</p>
 
@@ -569,12 +572,31 @@ body:has(#ways) footer::before { content: ""; flex-basis: 100%; height: 1px; bac
 })();
 </script>
 <script>
-document.getElementById("audit-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(e.target), v = k => (f.get(k) || "").toString().trim();
-  const body = `Hi David,\n\nI'd like a free photo audit.\n\nBusiness: ${v("business")}\nWhere to see our work: ${v("where")}\nWhat we'd like more of: ${v("more") || "-"}\n\nMy name: ${v("name")}\nBest way to reach me: ${v("contact")}\n`;
-  location.href = "mailto:hello@davidslv.photography?subject=" + encodeURIComponent("Photo audit for " + v("business")) + "&body=" + encodeURIComponent(body);
-});
+// Sends the request to David's Studio Portal (issue #85). Nothing is emailed; it lands in the portal.
+(() => {
+  const form = document.getElementById("audit-form"), status = document.getElementById("audit-status");
+  const endpoint = location.hostname === "localhost" ? "http://127.0.0.1:3000/audit-requests" : "https://portal.davidslv.photography/audit-requests";
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const button = form.querySelector("button"), data = new FormData(form);
+    const body = new URLSearchParams();
+    for (const k of ["business", "where_to_see", "wants", "contact_name", "contact", "company_url"]) body.append(k, (data.get(k) || "").toString());
+    button.disabled = true; status.textContent = "Sending…";
+    try {
+      const res = await fetch(endpoint, { method: "POST", body });
+      if (res.ok) {
+        form.reset();
+        form.innerHTML = '<p class="audit-thanks">Thank you, your request is in. I\'ll take a proper look and get back to you within a few days.</p>';
+        return;
+      }
+      const err = await res.json().catch(() => ({}));
+      status.textContent = err.error || "Something went wrong. Please try again, or message me on Instagram.";
+    } catch {
+      status.textContent = "I couldn't send that. Please check your connection, or message me on Instagram.";
+    }
+    button.disabled = false;
+  });
+})();
 </script>
 </body>
 </html>
