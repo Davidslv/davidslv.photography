@@ -22,27 +22,6 @@ DATE = "2 December 2026"
 
 AUDITS = [
     dict(
-        slug="fgtw-motors", name="FGTW Motors", greeting="Hi there,",
-        intro="My name is David, and I'm an automotive photographer based nearby in North Cheam. I came across your work while looking at local studios, and I really enjoyed reading your reviews. I've put together a few small ideas that I hope might be useful. Please take them as suggestions only. You know your business far better than I do.",
-        quotes=[("Fantastic job with a paint correction and ceramic coating.", "Andy Bentley, Google"),
-                ("He kindly explains how he did the work.", "Google review summary"),
-                ("The guys did amazing job, I am so happy with the result.", "Kristýna, Google")],
-        good=["Your customers trust you: 5.0 from 98 reviews, and many mention how you explain the work.",
-              "Your studio looks great, and the hex lighting makes your work instantly recognisable.",
-              "You post regularly and reply to every review. That consistency is rare."],
-        fixes=[
-            ("fgtw-instagram.jpg", (1074, 160, 1363, 546), "Let the finish speak for itself",
-             "The text panels are clear, but on a post like this one they sit over the lights you've just smoked. You might try keeping the photo clean and moving the words into the caption, so the work is the first thing people see."),
-            ("fgtw-instagram.jpg", (494, 160, 735, 400), "A little more distance",
-             "Phones use a wide lens, so close up the hex lights curve and the car can look slightly stretched. Stepping back a few metres and zooming to 2x keeps the car's real shape and makes the studio feel even bigger."),
-            ("fgtw-google.png", (2, 40, 272, 166), "One finished car in daylight",
-             "Most of your photos are under the studio lights, which suit the work in progress. For paint correction and ceramic, one finished car outside in soft daylight could show the result the way your customers will see it on the road."),
-        ],
-        offer=["One finished job from before to after, in the studio and outside in daylight.",
-               "Before/after pairs ready for Instagram and your Google profile.",
-               "Short vertical videos of the process for Reels."],
-    ),
-    dict(
         slug="crazy-car-detailing", name="Crazy Car Detailing", greeting="Hi Sergio,",
         intro="My name is David, and I'm an automotive photographer just up the road in North Cheam. I was reading your Google reviews and one really stood out: a customer was so happy with the finish that he brought his second car in the next day. I've put together a few small ideas that I hope might help your photos show that same finish. Please take them as suggestions only.",
         quotes=[("Sergio was a pleasure to talk to, and Milan, who worked on the car, was great to deal with.", "Joseph, Google"),
