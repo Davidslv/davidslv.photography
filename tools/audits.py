@@ -39,9 +39,9 @@ AUDITS = [
              "When I tapped 'Website' on your Google profile, the browser showed a security warning and then a blank page. It looks like the certificate belongs to your web host rather than your own domain. It's usually a quick fix for your host, and it means people who find you on Google can see your site."),
         ],
         instagram=True,
-        offer=["Ten finished cars at your unit, photographed in about three hours.",
-               "Before/after pairs of one correction or coating job.",
-               "Photos ready for Instagram, Google and your website."],
+        offer=["Coming along on a day that suits you and photographing the cars you already have in, without getting in your way.",
+               "Before and after photos of a correction or coating job, whenever you have one on.",
+               "Edited photos ready for Instagram, Google and your website."],
     ),
 ]
 
@@ -138,8 +138,8 @@ cite{{display:block;font:14px "Public Sans",sans-serif;color:var(--soft);font-st
 
 {insta}
 <h2>If you'd ever like a hand</h2>
-<div class="box"><p>I'd be glad to help. A shoot with me would usually cover:</p><ul>{offer}</ul>
-<p style="margin-bottom:0">You'd get the photos in a private online gallery, ready to post.</p></div>
+<div class="box"><p>I'd be glad to help, in whatever way fits how you work. For example:</p><ul>{offer}</ul>
+<p style="margin-bottom:0">The first step would just be a quick chat about how your days usually go, so anything we do works around you and your customers.</p></div>
 
 <p class="ask">If it would be useful, I'd be happy to show you what one of your finished cars could look like, photographed by me. No pressure at all.</p>
 <p class="contact">Just reply to my message, or email <a href="mailto:hello@davidslv.photography">hello@davidslv.photography</a>. You can see my work at <a href="https://davidslv.photography">davidslv.photography</a> and <a href="https://www.instagram.com/davidslv.photography/">@davidslv.photography</a>.</p>
