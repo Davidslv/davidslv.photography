@@ -520,7 +520,7 @@ def studio_kit_page():
 def field_guide_page():
     """/field-guide/: sign-up page for the free Car Meet Field Guide and Quick Cards (lead magnet, 22 Oct 2026)."""
     return write_guide("/field-guide/", "The Car Meet Field Guide",
-                       "A free 36-page printable field guide and 32 quick cards for your phone: how to plan a car meet, "
+                       "A free 51-page printable field guide and 34 quick cards for your phone: how to plan a car meet, "
                        "read the light, the angles round every car, and the settings I use.",
                        f"{URL}/images/field-guide/guide-cover-1920w.jpg", (ROOT / "tools/field_guide_body.html").read_text())
 
