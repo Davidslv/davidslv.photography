@@ -491,6 +491,39 @@ def mews_guide_page():
                        f"{URL}/images/guide/c1/og.jpg", (ROOT / "tools/guide_mews_body.html").read_text())
 
 
+SEO_DIMS = ROOT / "site/images/guide/dims-seo.json"
+
+
+def guide_figs(body):
+    """Expands {{fig slug/STEM|alt|caption}} into a responsive figure (AVIF + JPEG, 800w and 1200w) for the Dec 2026 guides."""
+    dims = json.loads(SEO_DIMS.read_text()) if SEO_DIMS.exists() else {}
+    first = [True]
+    def one(m):
+        load = 'fetchpriority="high" decoding="async"' if first[0] else 'loading="lazy" decoding="async"'
+        first[0] = False
+        key, alt, cap = [s.strip() for s in m.group(1).split("|", 2)]
+        w, h = dims.get(key, (1200, 799))
+        b = f"/images/guide/{key}"
+        sizes = "(min-width: 1040px) 960px, calc(100vw - 32px)"
+        tall = ' style="max-width:560px;margin-left:auto;margin-right:auto"' if h > w else ""
+        return (f'<figure class="fig"{tall}><picture><source type="image/avif" srcset="{b}-800w.avif 800w, {b}-1200w.avif 1200w" sizes="{sizes}">'
+                f'<img src="{b}.jpg" srcset="{b}-800w.jpg 800w, {b}.jpg 1200w" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}></picture>'
+                f'<figcaption>{cap}</figcaption></figure>')
+    return re.sub(r"\{\{fig (.+?)\}\}", one, body)
+
+
+def locations_guide_page():
+    """/guides/car-photography-locations-london/: guide #82 (7 Dec 2026). Body in tools/guide_locations_body.html."""
+    return write_guide("/guides/car-photography-locations-london/", "Car photography locations in London: the best spots",
+                       "The best car photo spots in London, with my own photos: Mayfair, Seven Dials, Covent Garden, the City, "
+                       "Westminster and the mews. When to go, the settings I used, and the rules to know first.",
+                       f"{URL}/images/guide/loc/DSC_0969.jpg", guide_figs((ROOT / "tools/guide_locations_body.html").read_text()))
+
+
+
+
+
+
 def mews_checklist_page():
     """/guides/london-mews-challenge/checklist/: printable two-page checklist for the mews challenge. Body in tools/guide_mews_checklist_body.html."""
     return write_guide("/guides/london-mews-challenge/checklist/", "London mews challenge: printable checklist",
@@ -588,6 +621,9 @@ GUIDES = [
     {"date": "2026-10-24T18:34", "path": "/guides/portfolio-website-free/", "title": "A photography portfolio website for £0 a month",
      "img": ("/images/guide/b2/home.jpg", 1200, 750, "The home page of davidslv.photography."), "shot": True,
      "desc": "GitHub Pages on your own domain: the costs, the steps, fast photos that stay yours, and the catch."},
+    {"date": "2026-12-07T10:00", "path": "/guides/car-photography-locations-london/", "title": "Car photography locations in London: the best spots", "checked": "December 2026",
+     "img": ("/images/guide/loc/DSC_0969.jpg", 1200, 800, "A blue Mercedes estate under red lanterns in Chinatown before sunrise."),
+     "desc": "Mayfair, Seven Dials, Covent Garden, the City and Westminster, with my own photos, the times I went and the settings I used."},
     {"date": "2026-11-27", "path": "/guides/london-mews-challenge/", "title": "The London mews challenge", "checked": "November 2026",
      "img": ("/images/guide/c1/DSC_0632.jpg", 1200, 798, "A dark blue Mercedes estate outside Jak's on Walton Street at night."),
      "desc": "Nineteen London mews and red-brick streets to photograph your car, in three legs with Google Maps links. What I learned driving it at night."},
@@ -690,6 +726,7 @@ def extras(meta):
     urls.append(website_guide_page())
     urls.append(mews_guide_page())
     urls.append(mews_checklist_page())
+    urls.append(locations_guide_page())
     urls.append(studio_kit_page())
     urls.append(field_guide_page())
     urls.extend(guides_index_page())
