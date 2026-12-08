@@ -109,7 +109,6 @@ def body(meta, b):
     photographers = """<section class="more" aria-labelledby="ph-h"><h2 id="ph-h" class="lbl more-head">For photographers</h2>
 <div><p class="lbl">The book</p><h3><a href="/sunday/"><em>It Started on a Sunday</em></a></h3><p>Candid photographs of car meets in and around London, and the people who love the cars.</p></div>
 <div><p class="lbl">Guides</p><h3><a href="/guides/">What I learned, written down</a></h3><p>Free how-to guides for photographers: editing car meet photos, the systems behind a photography business, and making and selling my own book.</p></div>
-<div><p class="lbl">Studio Kit</p><h3><a href="/studio-kit/">Studio Kit</a></h3><p>Your domain, email, website, Google, mailing list, social posting and shop, set up with Claude in plain English. You approve every step.</p></div>
 </section>"""
 
     contact = f"""<section class="home-sec contact" id="contact" aria-labelledby="contact-h"><p class="lbl">Contact</p><h2 id="contact-h">Tell me about your business</h2>

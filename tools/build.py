@@ -36,7 +36,7 @@ WIDTHS = (640, 1200)  # plus the cap below
 CAP_COLUMN, CAP_WIDE = 1600, 2000  # David, 10 Oct 2026: keep web copies too small for a quality large print
 E = html.escape
 SERIES = [("London", "/london/"), ("Sunday", "/sunday/"), ("McLaren", "/mclaren/"), ("Ericeira", "/ericeira/"), ("Blackbushe", "/blackbushe/"), ("Sicily", "/sicily/"), ("Cayman", "/cayman/")]
-NAV = SERIES + [("Services", "/services/"), ("Guides", "/guides/"), ("Studio Kit", "/studio-kit/"), ("About", "/#about"), ("Contact", "/#contact")]   # flat list: footer and the Cayman page menu
+NAV = SERIES + [("Services", "/services/"), ("Guides", "/guides/"), ("About", "/#about"), ("Contact", "/#contact")]   # flat list: footer and the Cayman page menu
 
 
 def load_pages():
@@ -334,7 +334,7 @@ def header(page):
 
 def main_nav(path):
     """Same menu on phones and desktop (David, 15 Oct 2026): Work opens the series, then Services, Book, Guides,
-    Studio Kit, About, Contact (4 Nov 2026). On phones the items wrap onto a second line. No-JS <details>; site.js closes it on outside tap or Esc."""
+    About, Contact (Studio Kit removed 8 Dec 2026: not a service). On phones the items wrap onto a second line. No-JS <details>; site.js closes it on outside tap or Esc."""
     cur = ' aria-current="page"'
     series = "".join(f'<a href="{h}"{cur if h == path else ""}>{n}</a>' for n, h in SERIES)
     in_work = any(h == path for _, h in SERIES) and path != "/sunday/"
@@ -343,7 +343,6 @@ def main_nav(path):
             f'<a href="/services/"{cur if path == "/services/" else ""}>Services</a>'
             f'<a href="/sunday/"{cur if path == "/sunday/" else ""}>Book</a>'
             f'<a href="/guides/"{cur if path.startswith("/guides/") else ""}>Guides</a>'
-            f'<a href="/studio-kit/"{cur if path == "/studio-kit/" else ""}>Studio Kit</a>'
             f'<a href="/#about">About</a><a href="/#contact">Contact</a></nav>')
 
 
@@ -727,7 +726,7 @@ def extras(meta):
     urls.append(mews_guide_page())
     urls.append(mews_checklist_page())
     urls.append(locations_guide_page())
-    urls.append(studio_kit_page())
+    # studio_kit_page() no longer built (8 Dec 2026, David: not a service)
     urls.append(field_guide_page())
     urls.extend(guides_index_page())
     (SITE / "sitemap.xml").write_text(
