@@ -14,11 +14,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Guides", "description": "Free how-to guides from David Silva, a London photographer: editing car meet photos, the systems behind a photography business, and making and selling my own photo book.", "url": "https://davidslv.photography/guides/", "inLanguage": "en-GB", "hasPart": [{"@type": "Article", "headline": "Car photography locations in London: the best spots", "url": "https://davidslv.photography/guides/car-photography-locations-london/"}, {"@type": "Article", "headline": "The London mews challenge", "url": "https://davidslv.photography/guides/london-mews-challenge/"}, {"@type": "Article", "headline": "A photography portfolio website for \u00a30 a month", "url": "https://davidslv.photography/guides/portfolio-website-free/"}, {"@type": "Article", "headline": "A business email on your own domain, free", "url": "https://davidslv.photography/guides/business-email-free/"}, {"@type": "Article", "headline": "Why your car meet photos look flat (and the fix)", "url": "https://davidslv.photography/guides/flat-car-meet-photos/"}, {"@type": "Article", "headline": "Sell your photo book from your own website", "url": "https://davidslv.photography/guides/sell-your-photo-book/"}]}</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on the device,
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on a visitor's device,
    no IP kept. Skipped for browsers sending Global Privacy Control or Do Not Track, and for automation. */
 (() => {
   try {
     if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    // Count only the live site, never local previews or other hosts (8 Dec 2026).
+    if (!/(^|\.)davidslv\.photography$/.test(location.hostname)) return;
+    // The site owner's own devices: open any page once with ?notrack=1 to stop counting yourself, ?notrack=0 to undo.
+    try {
+      const nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("dsp_notrack", "1");
+      if (nt === "0") localStorage.removeItem("dsp_notrack");
+      if (localStorage.getItem("dsp_notrack") === "1") return;
+    } catch (e) {}
     const END = "https://site-stats.davidslv-london.workers.dev/e";
     const pv = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
       .replace(/-/g, "").slice(0, 32);

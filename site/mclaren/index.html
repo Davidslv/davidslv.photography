@@ -442,11 +442,20 @@
   }
  ]
 }</script>
-<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/images/*"}}]}, "eagerness": "moderate"}]}</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on the device,
+<script type="speculationrules">{"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/images/*"}}]}, "eagerness": "moderate"}]}</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on a visitor's device,
    no IP kept. Skipped for browsers sending Global Privacy Control or Do Not Track, and for automation. */
 (() => {
   try {
     if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    // Count only the live site, never local previews or other hosts (8 Dec 2026).
+    if (!/(^|\.)davidslv\.photography$/.test(location.hostname)) return;
+    // The site owner's own devices: open any page once with ?notrack=1 to stop counting yourself, ?notrack=0 to undo.
+    try {
+      const nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("dsp_notrack", "1");
+      if (nt === "0") localStorage.removeItem("dsp_notrack");
+      if (localStorage.getItem("dsp_notrack") === "1") return;
+    } catch (e) {}
     const END = "https://site-stats.davidslv-london.workers.dev/e";
     const pv = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
       .replace(/-/g, "").slice(0, 32);

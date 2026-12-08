@@ -13,12 +13,21 @@
 <meta property="og:image" content="https://davidslv.photography/images/field-guide/guide-cover-1920w.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Car Meet Field Guide", "description": "A free 51-page printable field guide and 34 quick cards for your phone: how to plan a car meet, read the light, the angles round every car, and the settings I use.", "image": "https://davidslv.photography/images/field-guide/guide-cover-1920w.jpg", "url": "https://davidslv.photography/field-guide/", "inLanguage": "en-GB", "dateModified": "2026-11-27T12:25:50+00:00", "author": {"@type": "Person", "name": "David Silva", "url": "https://davidslv.photography/"}, "publisher": {"@type": "Person", "name": "David Silva", "url": "https://davidslv.photography/"}}</script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on the device,
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Car Meet Field Guide", "description": "A free 51-page printable field guide and 34 quick cards for your phone: how to plan a car meet, read the light, the angles round every car, and the settings I use.", "image": "https://davidslv.photography/images/field-guide/guide-cover-1920w.jpg", "url": "https://davidslv.photography/field-guide/", "inLanguage": "en-GB", "dateModified": "2026-12-08T11:52:10+00:00", "author": {"@type": "Person", "name": "David Silva", "url": "https://davidslv.photography/"}, "publisher": {"@type": "Person", "name": "David Silva", "url": "https://davidslv.photography/"}}</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5049d2f041d46859a41276d44ddba33"}'></script><script>/* Anonymous reading stats for this site (site-stats Worker). No cookies, nothing stored on a visitor's device,
    no IP kept. Skipped for browsers sending Global Privacy Control or Do Not Track, and for automation. */
 (() => {
   try {
     if (navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+    // Count only the live site, never local previews or other hosts (8 Dec 2026).
+    if (!/(^|\.)davidslv\.photography$/.test(location.hostname)) return;
+    // The site owner's own devices: open any page once with ?notrack=1 to stop counting yourself, ?notrack=0 to undo.
+    try {
+      const nt = new URLSearchParams(location.search).get("notrack");
+      if (nt === "1") localStorage.setItem("dsp_notrack", "1");
+      if (nt === "0") localStorage.removeItem("dsp_notrack");
+      if (localStorage.getItem("dsp_notrack") === "1") return;
+    } catch (e) {}
     const END = "https://site-stats.davidslv-london.workers.dev/e";
     const pv = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
       .replace(/-/g, "").slice(0, 32);
@@ -632,6 +641,10 @@ body:has(#ways) footer::before { content: ""; flex-basis: 100%; height: 1px; bac
 <picture><source type="image/avif" srcset="/images/field-guide/card-3-300w.avif 300w, /images/field-guide/card-3-600w.avif 600w" sizes="200px"><img src="/images/field-guide/card-3-300w.jpg" srcset="/images/field-guide/card-3-300w.jpg 300w, /images/field-guide/card-3-600w.jpg 600w" sizes="200px" width="600" height="1300" alt="A quick card with the shots to get at every meet." loading="lazy" decoding="async"></picture>
 </div>
 <p class="lbl">Car Meet Quick Cards: one situation per card, sized for your phone.</p>
+
+<h2 id="edit">After the meet: the edit</h2>
+<p>The guide covers the day itself. For the edit, I use my own presets, KERBSIDE: looks built for the light you actually get at a meet, grey mornings, low winter sun, wet car parks and street lamps. Each one comes in raw and JPEG versions, with mobile presets and LUTs. Pay what you want, from £1.</p>
+<p><a class="btn" data-track="fg-kerbside" href="/go/kerbside/?s=fieldguide-page">See KERBSIDE</a></p>
 
 <div class="fgcta end"><h2>Ready for Sunday?</h2>
 <p>The 51-page field guide and 34 quick cards, free, in your inbox in a minute.</p>

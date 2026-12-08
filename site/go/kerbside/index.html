@@ -1,0 +1,26 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>David Silva</title>
+<link rel="canonical" href="https://davidslv.gumroad.com/l/kerbside-preset"><meta http-equiv="refresh" content="2;url=https://davidslv.gumroad.com/l/kerbside-preset"></head>
+<body style="font-family:system-ui,sans-serif;background:#f4f1ea;color:#1b1916;padding:24px">
+<p>Taking you there… <a href="https://davidslv.gumroad.com/l/kerbside-preset">continue</a></p>
+<script>
+(() => {
+  const dest = "https://davidslv.gumroad.com/l/kerbside-preset";
+  const go = () => location.replace(dest);
+  try {
+    const q = new URLSearchParams(location.search);
+    const skip = navigator.webdriver || navigator.globalPrivacyControl || navigator.doNotTrack === "1"
+      || !/(^|\.)davidslv\.photography$/.test(location.hostname) || localStorage.getItem("dsp_notrack") === "1";
+    if (!skip) {
+      const pv = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, "").slice(0, 32);
+      const w = innerWidth, device = w < 720 ? "phone" : matchMedia("(pointer: coarse)").matches ? "tablet" : "desktop";
+      let ref = (q.get("s") || q.get("utm_source") || "").slice(0, 40);
+      if (!ref && document.referrer) { try { ref = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {} }
+      const body = JSON.stringify({ pv, seq: 1, path: location.pathname, ref, device, vw: w, scroll: 100, ended: 1, secs: 0,
+        last_photo: null, photos: {}, clicks: { ["go:kerbside"]: 1 } });
+      navigator.sendBeacon("https://site-stats.davidslv-london.workers.dev/e", new Blob([body], { type: "text/plain" }));
+    }
+  } catch (e) {}
+  setTimeout(go, 150);
+})();
+</script></body></html>
