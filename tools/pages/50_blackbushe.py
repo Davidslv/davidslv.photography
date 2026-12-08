@@ -69,7 +69,6 @@ SEQUENCE = [
     ("wide", "b6740"),
     ("pair", "b6800", "b6827"),
     ("pair", "b6833", "b6843"),
-    ("wide", "b6943"),
     ("pair", "b6986", "b7010"),
     ("wide", "b7087"),
     ("part", "10:57", "The white 911", "I kept coming back to it. The group was gathering around the car, and that put people in the photographs."),
