@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LINKS = {
     "book": "https://davidslv.gumroad.com/l/it-started-on-a-sunday",
     "hardcover": "https://buy.stripe.com/cNiaEQdKGgzY93LcjJb3q00",
-    "kerbside": "https://davidslv.gumroad.com/l/kerbside-preset",
+    "kerbside": "https://davidslv.photography/kerbside/",   # the landing page, not Gumroad (10 Dec 2026)
     "last-roll": "https://davidslv.gumroad.com/l/last-roll",
 }
 

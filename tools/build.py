@@ -334,7 +334,7 @@ def header(page):
 
 def main_nav(path):
     """Same menu on phones and desktop (David, 15 Oct 2026): Work opens the series, then Services, Book, Guides,
-    About, Contact (Studio Kit removed 8 Dec 2026: not a service). On phones the items wrap onto a second line. No-JS <details>; site.js closes it on outside tap or Esc."""
+    Presets (KERBSIDE, 10 Dec 2026), About, Contact (Studio Kit removed 8 Dec 2026: not a service). On phones the items wrap onto a second line. No-JS <details>; site.js closes it on outside tap or Esc."""
     cur = ' aria-current="page"'
     series = "".join(f'<a href="{h}"{cur if h == path else ""}>{n}</a>' for n, h in SERIES)
     in_work = any(h == path for _, h in SERIES) and path != "/sunday/"
@@ -343,6 +343,7 @@ def main_nav(path):
             f'<a href="/services/"{cur if path == "/services/" else ""}>Services</a>'
             f'<a href="/sunday/"{cur if path == "/sunday/" else ""}>Book</a>'
             f'<a href="/guides/"{cur if path.startswith("/guides/") else ""}>Guides</a>'
+            f'<a href="/kerbside/"{cur if path == "/kerbside/" else ""}>Presets</a>'
             f'<a href="/#about">About</a><a href="/#contact">Contact</a></nav>')
 
 
