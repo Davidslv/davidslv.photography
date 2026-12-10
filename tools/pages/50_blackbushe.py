@@ -94,7 +94,7 @@ SEQUENCE = [
 ]
 
 
-KERBSIDE = "https://davidslv.gumroad.com/l/kerbside-preset"
+KERBSIDE = "/kerbside/"
 BA_RAW = Path("/Volumes/David Photography/Photography/2026/2026-10-11/DSC_7940.NEF")
 BA_GRADED = N / "DSC_7940 KERBSIDE O01.jpg"
 
@@ -138,7 +138,7 @@ def after(meta):
 <h2>Graded with KERBSIDE.</h2>
 <p class="pitch-lede">Every photograph on this page uses one of three KERBSIDE looks: D01, D03 and O01. They're Lightroom presets for car-meet light.</p>
 <figure class="spread">{before_after(meta)}<figcaption class="lbl">Left, straight from the camera · right, KERBSIDE O01</figcaption></figure>
-<p><a class="btn" href="{KERBSIDE}">KERBSIDE on Gumroad · £8.99</a></p>
+<p><a class="btn" href="{KERBSIDE}">See KERBSIDE before and after</a></p>
 </section>
 <section class="pitch" id="book">
 <p class="lbl">In the book</p>

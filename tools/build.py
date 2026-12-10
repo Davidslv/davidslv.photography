@@ -36,7 +36,7 @@ WIDTHS = (640, 1200)  # plus the cap below
 CAP_COLUMN, CAP_WIDE = 1600, 2000  # David, 10 Oct 2026: keep web copies too small for a quality large print
 E = html.escape
 SERIES = [("London", "/london/"), ("Sunday", "/sunday/"), ("McLaren", "/mclaren/"), ("Ericeira", "/ericeira/"), ("Blackbushe", "/blackbushe/"), ("Sicily", "/sicily/"), ("Cayman", "/cayman/")]
-NAV = SERIES + [("Services", "/services/"), ("Guides", "/guides/"), ("About", "/#about"), ("Contact", "/#contact")]   # flat list: footer and the Cayman page menu
+NAV = SERIES + [("Services", "/services/"), ("Guides", "/guides/"), ("KERBSIDE presets", "/kerbside/"), ("About", "/#about"), ("Contact", "/#contact")]   # flat list: footer and the Cayman page menu
 
 
 def load_pages():
@@ -716,6 +716,7 @@ def extras(meta):
     for page in PAGES:
         imgs = "".join(f"<image:image><image:loc>{URL}{src(k, meta, meta[k][2][-1], 'jpg')}</image:loc></image:image>"
                        for s in page.SEQUENCE for k in s[1:] if isinstance(k, str) and k in PHOTOS)
+        imgs += "".join(f"<image:image><image:loc>{u}</image:loc></image:image>" for u in getattr(page, "sitemap_images", lambda: [])())
         urls.append(f"<url><loc>{URL}{page.PATH}</loc><lastmod>{date.today().isoformat()}</lastmod>{imgs}</url>")
     urls.append(terms_page())
     urls.append(privacy_page())
